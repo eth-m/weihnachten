@@ -1,0 +1,27 @@
+title: WarumWeihnachten.de
+tagline: Ehrliche Antworten auf ehrliche Fragen
+description: Warum feiern wir Weihnachten? Die Geschichte von Jesu Geburt und Antworten auf Fragen zu Gott, Leid, Bibel und Glauben.
+lang: de
+locale: de_DE
+url: "https://warumweihnachten.de"
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# Hier eintragen, dann erscheinen die Angaben automatisch auf der Seite.
+# Leer lassen blendet den jeweiligen Link aus.
+kontakt_email: ""          # z. B. fragen@warumweihnachten.de
+bibel_link: ""             # z. B. https://www.bibleserver.com/LUT/Lukas1
+gottesdienst_link: ""      # z. B. Gottesdienstsuche Ihrer Kirche oder Gemeinde
+traeger: ""                # Name von Verein, Gemeinde oder Person

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="preload" href="{{ '/assets/fonts/young-serif-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class }}">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  {% include header.html %}
+  <main id="inhalt">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

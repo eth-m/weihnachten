@@ -1,0 +1,96 @@
+---
+layout: default
+title: Warum Weihnachten?
+body_class: home
+---
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <h1>Warum feiern wir eigentlich Weihnachten?</h1>
+      <p class="lead">Hinter Lichterketten, Plätzchen und Geschenken steckt eine Geschichte, die seit 2000 Jahren Menschen verändert. Hier findest du ehrliche Antworten auf ehrliche Fragen. Ohne Vorwissen, ohne Druck.</p>
+      <div class="actions">
+        <a class="btn btn--gold" href="#fragen">Fragen lesen</a>
+        <a class="btn btn--ghost" href="#geschichte">Die Geschichte in vier Szenen</a>
+      </div>
+    </div>
+    <div class="hero__star">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Stern über Betlehem">
+        <g stroke="#E0A93B" stroke-width="2" fill="none" stroke-linecap="round">
+          <circle cx="160" cy="160" r="150" stroke-opacity="0.25"/>
+          <circle cx="160" cy="160" r="104" stroke-opacity="0.4"/>
+          <path d="M160 20 L160 300 M20 160 L300 160 M61 61 L259 259 M259 61 L61 259" stroke-opacity="0.5"/>
+        </g>
+        <path d="M160 52 L176 144 L268 160 L176 176 L160 268 L144 176 L52 160 L144 144 Z" fill="#E0A93B"/>
+        <circle cx="160" cy="160" r="9" fill="#14213D"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="geschichte" class="section wrap">
+  <div class="section__intro">
+    <h2>Die Geschichte in vier Szenen</h2>
+    <p>Weihnachten feiert die Geburt von Jesus von Nazareth. Die Evangelien von Matthäus und Lukas erzählen, wie es dazu kam.</p>
+  </div>
+  <div class="scenes">
+    {% for s in site.data.szenen %}
+    <article class="scene">
+      <span class="scene__label">{{ forloop.index }} · {{ s.ort }}</span>
+      <h3>{{ s.titel }}</h3>
+      <p>{{ s.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <figure class="verse">
+    <blockquote>Denn euch ist heute der Heiland geboren, welcher ist Christus, der Herr.</blockquote>
+    <figcaption>Lukas 2,11 (Luther 1912). Die Hirten hören diesen Satz vom Engel.</figcaption>
+  </figure>
+</section>
+
+<section id="fragen" class="faq-band">
+  <div class="wrap faq">
+    <div class="faq__intro">
+      <h2>Fragen, die sich viele stellen</h2>
+      <p>Zweifel sind erlaubt. Die Bibel selbst ist voller Menschen, die Gott Fragen gestellt haben.
+        {% if site.kontakt_email != "" %}Fehlt deine Frage? <a href="mailto:{{ site.kontakt_email }}">Schreib sie uns.</a>{% endif %}</p>
+    </div>
+    <div class="faq__list">
+      {% for item in site.data.faq %}
+      <details id="{{ item.id }}" name="faq"{% if forloop.first %} open{% endif %}>
+        <summary><h3>{{ item.q }}</h3></summary>
+        <div class="faq__answer">{{ item.a | markdownify }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="naechster-schritt" class="section wrap">
+  <div class="section__intro">
+    <h2>Wie geht es weiter?</h2>
+    <p>Du musst nichts entscheiden, nur weil du hier gelesen hast. Wenn dich die Frage nicht loslässt, sind das drei kleine Schritte.</p>
+  </div>
+  <div class="steps">
+    <article class="step">
+      <h3>Selbst nachlesen</h3>
+      <p>Das Lukasevangelium erzählt die Weihnachtsgeschichte am ausführlichsten. Die ersten beiden Kapitel lesen sich in etwa zehn Minuten.</p>
+      {% if site.bibel_link != "" %}<a href="{{ site.bibel_link }}">Lukas 1 und 2 lesen</a>{% endif %}
+    </article>
+    <article class="step">
+      <h3>Mit jemandem reden</h3>
+      <p>Schreib uns deine Frage oder bitte um ein Gespräch. Eine echte Person antwortet, ohne Verkaufsdruck und ohne Verpflichtung.</p>
+      {% if site.kontakt_email != "" %}<a href="mailto:{{ site.kontakt_email }}">{{ site.kontakt_email }}</a>{% endif %}
+    </article>
+    <article class="step">
+      <h3>Gemeinschaft erleben</h3>
+      <p>An Heiligabend und in der Adventszeit feiern viele Gemeinden Gottesdienste, in denen Fragen willkommen sind. Du kannst einfach vorbeikommen.</p>
+      {% if site.gottesdienst_link != "" %}<a href="{{ site.gottesdienst_link }}">Gottesdienst in deiner Nähe finden</a>{% endif %}
+    </article>
+  </div>
+  <aside class="prayer">
+    <h3>Ein Gebet für den Anfang</h3>
+    <p>Du kannst Gott ansprechen, auch wenn du nicht weißt, ob er da ist. Du brauchst keine festen Worte. Zum Beispiel so:</p>
+    <p class="prayer__text">Gott, wenn es dich gibt, zeig dich mir. Jesus, ich möchte dich kennenlernen. Hilf mir, dir zu vertrauen.</p>
+  </aside>
+</section>

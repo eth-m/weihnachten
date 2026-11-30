@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <div class="wrap site-footer__bar">
+    <span>{{ site.title }}{% if site.traeger != "" %} · Eine Seite von {{ site.traeger }}{% endif %}</span>
+    <span>
+      <a href="{{ '/impressum/' | relative_url }}">Impressum</a> ·
+      <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>
+    </span>
+  </div>
+</footer>
